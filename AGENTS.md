@@ -22,6 +22,16 @@ Base Path: `/` — Remote GitHub باید `daneshjoy.github.io` باشد، نه 
 - `CNAME` فقط در Artifact مقصد GitHub Pages؛ در خروجی cPanel نباشد.
 - Deploy، Push و Merge فقط با تأیید کاربر.
 
+## Prototype فعلی (بدون VitePress)
+
+فایل‌ها: `index.html`، `about.html`، `contact.html`، `assets/style.css`، `assets/site.js`، `assets/fonts/` (Vazirmatn + OFL).
+
+- مسیرها: `/` ، `/about.html` ، `/contact.html`؛ کارت «دوره‌های آموزشی» به `/courses/` می‌رود.
+- تم و زبان در `localStorage` ذخیره می‌شوند؛ `data-theme` و `lang`/`dir` پیش از رندر در Script داخل `<head>` ست می‌شوند تا Flash نباشد.
+- ترجمه‌ها در `site.js` (کلید `data-i18n`)؛ متن‌های About/Contact هنوز placeholderاند.
+- پیش‌نمایش: `python3 ../workspace-tools/serve.py` → `http://127.0.0.1:8000/`.
+- VitePress، Layout مشترک و Orchestrator در Stage 3.
+
 ## وضعیت
 
-Scaffold. Home، پیکربندی بخش‌ها و Orchestrator هنوز ساخته نشده (Stage 3).
+Prototype سایت اصلی (سه کارت + دو صفحه) آماده است. Orchestrator و VitePress هنوز ساخته نشده‌اند.
