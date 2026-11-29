@@ -96,14 +96,15 @@ a { color: var(--color-accent2); }
   text-decoration: none;
 }
 
-/* White plate keeps the dark-navy wordmark legible in dark theme */
 .brand img {
-  block-size: 1.75rem;
+  block-size: 2.5rem;
   inline-size: auto;
   max-inline-size: 100%;
-  background: #fff;
-  border-radius: .4rem;
-  padding: .2rem .45rem;
+}
+
+/* Full-colour wordmark on light; white silhouette on dark (its navy text would vanish) */
+:root[data-theme="dark"] .brand img {
+  filter: brightness(0) invert(1);
 }
 
 /* Hero */
@@ -327,7 +328,7 @@ footer a:hover { color: var(--color-accent2); }
 @media (max-width: 640px) {
   .shell { padding-inline: 1rem; }
   .hero { padding-block: var(--space-4); }
-  .brand img { block-size: 1.5rem; }
+  .brand img { block-size: 2rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
