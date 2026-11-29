@@ -78,6 +78,34 @@ a { color: var(--color-accent2); }
   white-space: nowrap;
 }
 
+/* Site bar */
+.site-bar {
+  border-block-end: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.site-bar-inner {
+  display: flex;
+  align-items: center;
+  min-block-size: 4rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+/* White plate keeps the dark-navy wordmark legible in dark theme */
+.brand img {
+  block-size: 1.75rem;
+  inline-size: auto;
+  max-inline-size: 100%;
+  background: #fff;
+  border-radius: .4rem;
+  padding: .2rem .45rem;
+}
+
 /* Hero */
 .hero {
   position: relative;
@@ -299,6 +327,7 @@ footer a:hover { color: var(--color-accent2); }
 @media (max-width: 640px) {
   .shell { padding-inline: 1rem; }
   .hero { padding-block: var(--space-4); }
+  .brand img { block-size: 1.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

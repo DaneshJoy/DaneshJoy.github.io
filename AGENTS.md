@@ -24,9 +24,10 @@ Base Path: `/` — Remote GitHub باید `daneshjoy.github.io` باشد، نه 
 
 ## Prototype فعلی (بدون VitePress)
 
-فایل‌ها: `index.html`، `about.html`، `contact.html`، `assets/style.css`، `assets/site.js`، `assets/fonts/` (Vazirmatn + OFL).
+فایل‌ها: `index.html`، `about.html`، `contact.html`، `assets/style.css`، `assets/site.js`، `assets/fonts/` (Vazirmatn + OFL)، `assets/images/` (لوگوی DaneshJoy).
 
 - مسیرها: `/` ، `/about.html` ، `/contact.html`؛ کارت «دوره‌های آموزشی» به `/courses/` می‌رود.
+- لوگو: `assets/images/daneshjoy_logo.png` و `daneshjoy_logo_text.png` اصل فایل‌های کاربر هستند (دست نزن). نسخه‌های وب: `logo-text.png` (۶۰۰px) در Header و `favicon.png` (۶۴px، نشان روی کاشی سفید) به‌عنوان Favicon. Header برنددار (`.site-bar`) در هر سه صفحه؛ لینک برند به `/`.
 - تم و زبان در `localStorage` ذخیره می‌شوند؛ `data-theme` و `lang`/`dir` پیش از رندر در Script داخل `<head>` ست می‌شوند تا Flash نباشد.
 - ترجمه‌ها در `site.js` (کلید `data-i18n`)؛ متن‌های About/Contact هنوز placeholderاند.
 - پیش‌نمایش: `python3 ../workspace-tools/serve.py` → `http://127.0.0.1:8000/`.

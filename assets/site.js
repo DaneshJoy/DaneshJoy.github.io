@@ -1,5 +1,6 @@
 const I18N = {
   fa: {
+    home: 'خانه',
     homeTitle: 'سعید محققی',
     aboutDocTitle: 'درباره من — سعید محققی',
     contactDocTitle: 'ارتباط با من — سعید محققی',
@@ -27,6 +28,7 @@ const I18N = {
     contactMeta: 'راه‌های ارتباط با سعید محققی.',
   },
   en: {
+    home: 'Home',
     homeTitle: 'Saeed Mohagheghi',
     aboutDocTitle: 'About Me — Saeed Mohagheghi',
     contactDocTitle: 'Contact Me — Saeed Mohagheghi',
