@@ -20,6 +20,11 @@ const I18N = {
     contactIntro: 'برای هماهنگی دوره‌ها یا پرسش‌ها، از یکی از ایمیل‌های زیر استفاده کنید.',
     socialTitle: 'شبکه‌های اجتماعی',
     socialPlaceholder: '[به‌زودی — تکمیل شود]',
+    sectionsLabel: 'بخش‌ها',
+    navLabel: 'ناوبری',
+    homeMeta: 'دوره‌های آموزشی، درباره من و راه‌های ارتباطی.',
+    aboutMeta: 'درباره سعید محققی.',
+    contactMeta: 'راه‌های ارتباط با سعید محققی.',
   },
   en: {
     homeTitle: 'Saeed Mohagheghi',
@@ -42,6 +47,11 @@ const I18N = {
     contactIntro: 'For course arrangements or questions, use one of the emails below.',
     socialTitle: 'Social links',
     socialPlaceholder: '[Coming soon — TBD]',
+    sectionsLabel: 'Sections',
+    navLabel: 'Navigation',
+    homeMeta: 'Courses, about me and ways to get in touch.',
+    aboutMeta: 'About Saeed Mohagheghi.',
+    contactMeta: 'How to reach Saeed Mohagheghi.',
   },
 };
 
@@ -68,6 +78,10 @@ function applyLang(lang) {
 
   const page = document.body.dataset.title;
   document.title = (page && I18N[lang][page]) || I18N[lang].homeTitle;
+
+  const metaKey = document.body.dataset.meta;
+  const meta = document.querySelector('meta[name="description"]');
+  if (metaKey && meta && I18N[lang][metaKey]) meta.content = I18N[lang][metaKey];
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.dataset.i18n;
