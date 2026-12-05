@@ -18,3 +18,15 @@ python3 workspace-tools/serve.py
 - `python3 -m http.server` داخل همین پوشه: ظاهر سایت درست است، اما `/courses/` وجود ندارد.
 
 `serve.py` هر سه بخش (سایت، Portal، دوره‌ها) را در یک ریشهٔ موقت کنار هم سرو می‌کند.
+
+## ساخت خروجی انتشار (Orchestrator)
+
+```bash
+python3 website/orchestrator/build-registry.py --root .   # courses/data/registry.json
+python3 website/orchestrator/assemble.py --root . --out dist
+python3 website/orchestrator/check-links.py --root dist
+```
+
+`dist/` همان ساختار GitHub Pages است: سایت در `/`، Portal در `/courses/`، هر دوره در `/courses/<id>/`. انتشار از `.github/workflows/pages.yml` و فقط از همین مخزن (`DaneshJoy.github.io`) انجام می‌شود.
+
+جزئیات: [`orchestrator/README.md`](orchestrator/README.md) و [`docs/platform/`](docs/platform/).

@@ -1,0 +1,80 @@
+# IMPLEMENTATION_PLAN.md
+
+مرجع مراحل: بخش ۱۴ سند `daneshjoy-platform-architecture-v5.md`. این فایل وضعیت را نگه می‌دارد.
+
+## وضعیت فعلی
+
+- مرحله ۰ (Audit) انجام شد (فقط‌خواندنی)؛ گزارش تعارض‌ها و تصمیم‌ها در همین فایل و سند معماری ثبت شده است.
+- هفت دورهٔ کاتالوگ (چهار دوره در `shahed`، سه دوره در `jd-sharif`) با `status: "published"`. `python-for-datascience` و `ai-bme-intro` اکنون `package.json` و Build دارند؛ پنج دورهٔ دیگر هنوز scaffold و Landing موقت‌اند.
+- `ai-bme-intro`: ده جلسهٔ واقعی Markdown، راهنمای کد، شش فایل پایتون، سه نوت‌بوک و آزمایشگاه HTML (`search_lab.html`) وارد شد؛ `course.json` بازنویسی شد و `npm run build` سبز است.
+- پایلوت Stage 2 در `python-for-datascience`: VitePress 1.6.4 Markdown-first با KaTeX، Shiki (Copy/Line Number)، Mermaid، Chart.js، کامپوننت‌های `Video` (Aparat آنلاین)، `Quiz`، `Ltr`، `HtmlLesson`، RTL با `postcss-rtlcss`، و دو جلسهٔ نمونه. `npm ci`، `npm run check:html` و `npm run build` سبز؛ فرمول خراب عمداً Build را می‌شکند؛ Sanitizer Allowlist (parse5) در Build اجرا می‌شود و `parse5` در Bundle کلاینت نیست؛ سه مسیر پایلوت با `vitepress preview` کد ۲۰۰ دادند.
+- Prototype سایت اصلی: `website/index.html` (سه کارت: دوره‌ها → `/courses/`، درباره من، ارتباط با من)، `about.html`، `contact.html`؛ تم روشن/تیره و زبان fa/en با `localStorage`؛ فونت Vazirmatn محلی.
+- Prototype Portal: `courses/index.html` با تب «همه دوره‌ها» + یک تب برای هر مرکز، جستجوی سراسری، کارت‌ها، دو زبان، دو تم؛ داده از `data/registry.json` تولیدی (`workspace-tools/build-registry.py`).
+- Prototype صفحه دوره: در هفت مخزن `index.html` + `assets/` (CSS/JS/فونت/لوگو/فاوآیکون)؛ داده از `course.json` خودِ مخزن خوانده می‌شود؛ fa/en، دو تم، شمارش جلسه و حالت خالی. هفت فایل HTML/CSS/JS بایت‌یکسان‌اند.
+- لوگو: `website/assets/images/` (اصل فایل‌های کاربر + `logo-text.png` ۶۰۰px و `favicon.png` ۶۴px تولیدشده). سایت، Portal و صفحات دوره Header برنددار دارند؛ فاوآیکون در همهٔ صفحات.
+- پیش‌نمایش: `python3 workspace-tools/serve.py` (چیدمان نهایی `dist/` با `preview.py`؛ `.git` و `node_modules` سرو نمی‌شوند) و `python3 workspace-tools/check-links.py` برای بررسی لینک‌ها. آخرین اجرا: ۱۲ صفحه، ۹۰ لینک، ۰ خراب.
+- `course-kit` استخراج نشده (Stage 6)؛ `workspace-tools` بدون Git.
+
+### اجرای پایلوت
+
+```bash
+cd python-for-datascience
+npm ci
+npm run check:html   # Sanitizer و قرارداد Root جلسهٔ HTML
+npm run build        # check:html + .vitepress/dist
+npm run preview      # http://127.0.0.1:4173/courses/python-for-datascience/
+```
+
+خروجی Build هنوز در `dist/` مونتاژ نمی‌شود؛ `serve.py` تا Stage 3/4 همان Landing موقت را نشان می‌دهد.
+
+## شکاف‌های شناخته‌شده
+
+- Stage 1 (Layout مشترک، CSS Isolation، JS Lifecycle، Display Controls، Full HTML Document) هنوز پیاده نشده؛ پایلوت Stage 2 فقط Markdown + HTML Fragment + Theme را اثبات کرد.
+- Display Controls و حالت ارائه در پایلوت VitePress وجود ندارد؛ رفتار ۲۰۰٪ روی Chrome عمدتاً px-based تم پیش‌فرض باید اندازه‌گیری شود.
+- CSS/JS مجاور جلسهٔ HTML بارگذاری نمی‌شود؛ API `mount`/`unmount` کار Stage 1 است.
+- Plotly نصب نشده و فقط سیاست آن ثبت شده است؛ تا نیاز واقعی به 3D/Heatmap، افزودن آن توصیه نمی‌شود.
+- پنج دورهٔ دیگر `package.json`/Build ندارند؛ ابتدا باید Template/`course-kit` تصمیم و سپس مهاجرت شوند.
+- جلسه‌های `ai-bme-intro` با Base Path خودشان Build می‌شوند، اما تا Stage 3/4 در `dist/` مونتاژ نمی‌شوند.
+- Validation فعلی فقط در `build-registry.py` و Portal است؛ تطابق Manifest با فایل واقعی درس و یکتایی `id` هنوز تست خودکار ندارد.
+- Prerender بدون JS (الزام §10.3) و تست‌های Fixture بخش ۱۳ برای Portal باقی مانده‌اند.
+- CSS/JS هر هفت Landing در مخازن کپی شده است؛ با Stage 6 و استخراج `course-kit` جایگزین می‌شود.
+- نسخهٔ بصری (Mermaid، Chart.js، تم تیره، بزرگ‌نمایی) در مرورگر واقعی تست نشده؛ فقط خروجی Build و HTTP بررسی شده است.
+- Landing موقت `index.html` هنوز منبع صفحهٔ دوره در `serve.py` است؛ Assemble خروجی VitePress کار Stage 3/4 است.
+
+## نیازمند تأیید کاربر
+
+- خلاصهٔ دوره‌ها و عنوان `spr` placeholder یا حدسی است؛ نام انگلیسی مراکز حدسی.
+- متن About Me و Contact Me (فعلاً فقط نام و دو ایمیل واقعی است).
+- نام فایل لوگوها با ID مرکز یکسان نیست (`Shahed_University.svg`، `jdsharif.svg`).
+- دو جلسهٔ «نمونه» در `python-for-datascience` با `status: "published"` ثبت شده‌اند؛ فقط برای پایلوت‌اند و پیش از انتشار واقعی باید جایگزین شوند.
+
+## مراحل
+
+| # | مرحله | معیار پذیرش | وضعیت |
+|---|---|---|---|
+| ۰ | Audit | گزارش مکتوب؛ هیچ فایل/Branch/Commit تغییر نکرده | ✅ Audit انجام شد (فقط‌خواندنی)؛ فهرست مخازن، تعارض سند با واقعیت و موارد نیازمند تصمیم در «شکاف‌های شناخته‌شده» و «نیازمند تأیید کاربر» ثبت شده است |
+| ۱ | Prototype محتوا (Python) | HTML Fragment و Full Document در یک Layout؛ Route/URL Markdown با Placeholder اثبات شود؛ بزرگ‌نمایی و حالت ارائه کار کند | 🟡 HTML Fragment در Layout رندر می‌شود؛ Full Document، JS Lifecycle و Display Controls باقی است |
+| ۱a | Prototype صفحه دوره و لینک محلی | `/`، `/courses/` و هر `/courses/<id>/` بدون 404؛ fa/en و دو تم روی همه | ✅ |
+| ۱b | Prototype Portal | تست‌های بخش ۱۳ با Fixture پاس می‌شوند | ⬜ |
+| ۲ | Build مستقل | Markdown، فرمول، کد، Mermaid، نمودار، ویدیو، Componentها و HTML Wrapper زیر `/courses/<id>/` و آفلاین (به‌جز Aparat) درست کار کنند | 🟡 پایلوت: `npm ci`/`check:html`/`build` سبز، Base Path، Sanitizer، شکست Build روی فرمول خراب، محتوای غنی و HTTP ۲۰۰ تأیید شد؛ ZIP آفلاین، Display Controls و Plotly باقی است |
+| ۳ | Website Repo | Orchestrator دو Source را Pin و Build می‌کند | ⬜ |
+| ۴ | Unified Assembly | `/`، `/courses/`، `/courses/python-for-datascience/` و تب‌ها با داده واقعی درست‌اند | ⬜ |
+| ۵ | دو Hosting Profile | هر دو مقصد URL و محتوای یکسان دارند | ⬜ |
+| ۶ | Course Kit و Template | دوره جدید از Template بدون کپی دستی ساخته می‌شود | ⬜ |
+| ۷ | توسعه | افزودن مرکز/دوره فقط با ویرایش JSON | ⬜ |
+
+## تصمیم‌های باز (بخش ۱۶)
+
+- Full HTML Document و روش نهایی HTML Compiler؛ CSS Isolation و API `mount`/`unmount` — Stage 1.
+- رفتار Display Controls (۲۰۰٪ و Presentation) روی Chrome عمدتاً px-based تم پیش‌فرض VitePress 1.6.4 — Stage 1/2.
+- نیاز واقعی به Plotly و بودجهٔ Chunk آن — فقط با درس واقعی.
+- توزیع `course-kit` (npm عمومی، GitHub Packages یا Git Tag) و زمان استخراج Theme/Componentها — Stage 6.
+- بررسی VitePress 2 Alpha فقط برای RTL بومی و `base: './'`؛ Production تا تأیید روی 1.6.4 می‌ماند.
+- روش Pin/Checkout و مدیریت Secret — Stage 3/4.
+- Artifact، 404 و Redirect — Stage 5.
+- SSG کارت‌ها همراه Tab/Search سمت کلاینت — Stage 1b.
+- کیفیت جستجوی فارسی (Substring یا کتابخانه) — Stage 1b.
+- محل نگهداری Cover و لوگوی مراکز — Stage 1b.
+- Schema نهایی `registry.json` و Fixture — Stage 1b.
+
+**پاسخ‌داده‌شده در پایلوت:** VitePress 1.6.4 + Markdown-first؛ `file` نسبت به `docs/`؛ `cleanUrls: false` و URL `/lessons/<file>.html`؛ RTL با `dir: 'rtl'` + `postcss-rtlcss` (Prefix‌های `:where([dir])` و Ignore برای KaTeX/کد)؛ KaTeX با `@mdit/plugin-katex@0.25.2`؛ Mermaid/Chart.js با Import پویا؛ Aparat آنلاین‌محور؛ HTML Fragment با Entry Markdown و Sanitize.

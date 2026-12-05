@@ -1,0 +1,141 @@
+name: pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: "22"
+  REF_COURSES: main
+  REF_AI_BME_INTRO: main
+  REF_PYTHON_FOR_DATASCIENCE: main
+  REF_SPR: main
+  REF_MACHINE_LEARNING: main
+  REF_DEEP_LEARNING: main
+  REF_ELECTRIC_ELECTRONIC_CIRCUITS: main
+  REF_ENGLISH_FOR_BME: main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout website
+        uses: actions/checkout@v4
+        with:
+          path: site/website
+
+      - name: Checkout courses
+        uses: actions/checkout@v4
+        with:
+          repository: DaneshJoy/courses
+          ref: ${{ env.REF_COURSES }}
+          path: site/courses
+
+      - name: Checkout ai-bme-intro
+        uses: actions/checkout@v4
+        with:
+          repository: DaneshJoy/ai-bme-intro
+          ref: ${{ env.REF_AI_BME_INTRO }}
+          path: site/ai-bme-intro
+
+      - name: Checkout python-for-datascience
+        uses: actions/checkout@v4
+        with:
+          repository: DaneshJoy/python-for-datascience
+          ref: ${{ env.REF_PYTHON_FOR_DATASCIENCE }}
+          path: site/python-for-datascience
+
+      - name: Checkout spr
+        uses: actions/checkout@v4
+        with:
+          repository: DaneshJoy/spr
+          ref: ${{ env.REF_SPR }}
+          path: site/spr
+
+      - name: Checkout machine-learning
+        uses: actions/checkout@v4
+        with:
+          repository: DaneshJoy/machine-learning
+          ref: ${{ env.REF_MACHINE_LEARNING }}
+          path: site/machine-learning
+
+      - name: Checkout deep-learning
+        uses: actions/checkout@v4
+        with:
+          repository: DaneshJoy/deep-learning
+          ref: ${{ env.REF_DEEP_LEARNING }}
+          path: site/deep-learning
+
+      - name: Checkout electric-electronic-circuits
+        uses: actions/checkout@v4
+        with:
+          repository: DaneshJoy/electric-electronic-circuits
+          ref: ${{ env.REF_ELECTRIC_ELECTRONIC_CIRCUITS }}
+          path: site/electric-electronic-circuits
+
+      - name: Checkout english-for-bme
+        uses: actions/checkout@v4
+        with:
+          repository: DaneshJoy/english-for-bme
+          ref: ${{ env.REF_ENGLISH_FOR_BME }}
+          path: site/english-for-bme
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            site/ai-bme-intro/package-lock.json
+            site/python-for-datascience/package-lock.json
+            site/spr/package-lock.json
+
+      - name: Build VitePress courses
+        run: |
+          for id in ai-bme-intro python-for-datascience spr; do
+            echo "::group::build $id"
+            (cd "site/$id" && npm ci && npm run build)
+            echo "::endgroup::"
+          done
+
+      - name: Build registry
+        run: python3 site/website/orchestrator/build-registry.py --root site
+
+      - name: Assemble site
+        run: python3 site/website/orchestrator/assemble.py --root site --out dist
+
+      - name: Check links
+        run: python3 site/website/orchestrator/check-links.py --root dist
+
+      - name: Release manifest
+        run: |
+          node --version
+          npm --version
+          for d in site/*; do printf "%s " "$d"; git -C "$d" rev-parse HEAD; done
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

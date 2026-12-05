@@ -31,8 +31,20 @@ Base Path: `/` — Remote GitHub باید `daneshjoy.github.io` باشد، نه 
 - تم و زبان در `localStorage` ذخیره می‌شوند؛ `data-theme` و `lang`/`dir` پیش از رندر در Script داخل `<head>` ست می‌شوند تا Flash نباشد.
 - ترجمه‌ها در `site.js` (کلید `data-i18n`)؛ متن‌های About/Contact هنوز placeholderاند.
 - پیش‌نمایش: `python3 ../workspace-tools/serve.py` → `http://127.0.0.1:8000/`.
-- VitePress، Layout مشترک و Orchestrator در Stage 3.
+- VitePress، Layout مشترک و Display Controls هنوز کامل نشده‌اند (Stage 1/2). Orchestrator در `orchestrator/` است.
+
+## Orchestrator
+
+`orchestrator/` اسکریپت‌های ساخت یکپارچه را نگه می‌دارد (stdlib، بدون Dependency):
+
+- `build-registry.py --root <dir>`: ساخت `courses/data/registry.json` از `course.json`های کنار هم.
+- `assemble.py --root <dir> --out <dist>`: مونتاژ سایت، Portal و دوره‌ها در ساختار انتشار؛ کپی به‌جای Symlink.
+- `check-links.py --root <dist>`: بررسی لینک‌های داخلی و URLهای Registry؛ باید `0 broken` بدهد.
+
+قاعدهٔ نام: نام پوشهٔ Checkout هر دوره باید برابر `id` در `course.json` باشد.
+
+`.github/workflows/pages.yml` فقط با `workflow_dispatch` اجرا می‌شود: Checkout مخازن زیر `site/`، Build دوره‌های دارای `package.json` (`ai-bme-intro`، `python-for-datascience`، `spr`)، سپس Registry، Assemble، Link Check، Upload و Deploy. Ref هر مخزن در `env` بالای Workflow است و بعداً باید به SHA/Tag Pin شود.
 
 ## وضعیت
 
-Prototype سایت اصلی (سه کارت + دو صفحه) آماده است. Orchestrator و VitePress هنوز ساخته نشده‌اند.
+Prototype سایت اصلی (سه کارت + دو صفحه)، Orchestrator و Workflow انتشار آماده‌اند. فعال‌سازی Pages و اولین Deploy مرحلهٔ بعد است. اسناد سطح Workspace در `docs/platform/` آینه شده‌اند.
