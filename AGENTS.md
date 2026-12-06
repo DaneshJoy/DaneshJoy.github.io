@@ -43,7 +43,9 @@ Base Path: `/` — Remote GitHub باید `daneshjoy.github.io` باشد، نه 
 
 قاعدهٔ نام: نام پوشهٔ Checkout هر دوره باید برابر `id` در `course.json` باشد.
 
-`.github/workflows/pages.yml` فقط با `workflow_dispatch` اجرا می‌شود: Checkout مخازن زیر `site/`، Build دوره‌های دارای `package.json` (`ai-bme-intro`، `python-for-datascience`، `spr`)، سپس Registry، Assemble، Link Check، Upload و Deploy. Ref هر مخزن در `env` بالای Workflow است و بعداً باید به SHA/Tag Pin شود.
+`.github/workflows/pages.yml` با `workflow_dispatch`، `push` روی `main` همین مخزن، `repository_dispatch` نوع `course-updated` و Cron روزانه (`0 3 * * *`، UTC) اجرا می‌شود: Checkout مخازن زیر `site/`، Build هر دورهٔ دارای `package.json`، سپس Registry، Assemble، Link Check، Upload و Deploy. Ref هر مخزن در `env` بالای Workflow است و بعداً باید به SHA/Tag Pin شود.
+
+هر مخزن دوره `.github/workflows/notify-pages.yml` دارد: Push روی `main` با `gh api` رویداد `course-updated` را به این مخزن می‌فرستد. Secret لازم `PAGES_DISPATCH_TOKEN` است (Fine-grained PAT با دسترسی Contents: Read and write فقط روی `DaneshJoy/DaneshJoy.github.io`). اگر Secret ست نشده یا توکن منقضی شود، Job هشدار/خطا می‌دهد و Cron روزانه سایت را به‌روز نگه می‌دارد (حداکثر یک روز تأخیر).
 
 ## وضعیت
 
