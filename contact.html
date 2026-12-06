@@ -6,7 +6,20 @@
   <title>ارتباط با من — سعید محققی</title>
   <link rel="icon" type="image/png" href="./assets/images/favicon.png">
   <meta name="description" content="راه‌های ارتباط با سعید محققی.">
-  <script>try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;var q=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang");if(q==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr"}}catch(e){}</script>
+  <script>
+    try {
+      var t = localStorage.getItem("theme");
+      if (t !== "light" && t !== "dark") {
+        t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = t;
+      var q = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang");
+      if (q === "en") {
+        document.documentElement.lang = "en";
+        document.documentElement.dir = "ltr";
+      }
+    } catch (e) {}
+  </script>
   <link rel="stylesheet" href="./assets/style.css">
   <script defer src="./assets/site.js"></script>
 </head>
@@ -16,44 +29,136 @@
       <a class="brand" href="/" aria-label="خانه" data-i18n-aria="home">
         <img src="./assets/images/logo-text.png" alt="DaneshJoy" width="600" height="180">
       </a>
+      <nav class="main-nav">
+        <a href="/courses/" data-i18n="coursesTitle">دوره‌های آموزشی</a>
+        <a href="/about.html" data-i18n="aboutTitle">درباره من</a>
+        <a href="/contact.html" data-i18n="contactTitle">ارتباط</a>
+      </nav>
     </div>
   </header>
 
-  <button class="theme-toggle" type="button" aria-label="تغییر پوسته" data-i18n-aria="themeLabel">
-    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-  </button>
-  <button class="lang-toggle" type="button" aria-label="تغییر زبان" data-i18n-aria="langLabel">EN</button>
+  <div class="floating-controls">
+    <button class="theme-toggle" type="button" aria-label="تغییر پوسته" data-i18n-aria="themeLabel">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+      </svg>
+    </button>
+    <button class="lang-toggle" type="button" aria-label="تغییر زبان" data-i18n-aria="langLabel">EN</button>
+  </div>
 
-  <main class="shell page">
+  <main class="shell page contact-page">
     <a class="back-link" href="/" data-i18n="backHome">بازگشت به خانه</a>
     <h1 data-i18n="contactTitle">ارتباط با من</h1>
-    <p data-i18n="contactIntro">برای هماهنگی دوره‌ها یا پرسش‌ها، از یکی از ایمیل‌های زیر استفاده کنید.</p>
+    <p class="contact-intro" data-i18n="contactIntro">
+      برای ارتباط، روی کارت ایمیل موردنظر کلیک کنید یا از شبکه‌های اجتماعی با من در تماس باشید.
+    </p>
 
-    <ul class="contact-list">
-      <li>
-        <a class="contact-row" href="mailto:daneshjoy.ir@gmail.com">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>
-          <span class="ltr">daneshjoy.ir@gmail.com</span>
+    <section class="contact-section" aria-labelledby="email-heading">
+      <h2 id="email-heading">
+        <svg class="section-heading-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2"/>
+          <path d="m3.5 6.5 8.5 6 8.5-6"/>
+        </svg>
+        <span data-i18n="emailHeading">ایمیل</span>
+      </h2>
+      <div class="contact-card-grid">
+        <a class="contact-card email-card" href="mailto:daneshjoy.ir@gmail.com">
+          <span class="contact-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <path d="m3.5 6.5 8.5 6 8.5-6"/>
+            </svg>
+          </span>
+          <span class="contact-card-content"><span class="contact-card-title" data-i18n="generalEmailLabel">ایمیل عمومی</span><span class="contact-card-detail ltr" data-email-user="daneshjoy.ir" data-email-domain="gmail" data-email-tld=".com">برای مشاهده ایمیل، JavaScript را فعال کنید</span></span>
+          <svg class="card-arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
         </a>
-      </li>
-      <li>
-        <a class="contact-row" href="mailto:s.mohagheghi@shahed.ac.ir">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>
-          <span class="ltr">s.mohagheghi@shahed.ac.ir</span>
-        </a>
-      </li>
-    </ul>
 
-    <h2 data-i18n="socialTitle">شبکه‌های اجتماعی</h2>
-    <ul class="contact-list">
-      <li><div class="contact-row"><span data-i18n="rubikaLabel">روبیکا</span><span class="ltr">SAEED_MHQ</span></div></li>
-      <li><div class="contact-row"><span data-i18n="baleLabel">بله</span><span class="ltr">SAEED_MHQ</span></div></li>
-      <li><div class="contact-row"><span data-i18n="telegramLabel">تلگرام</span><span class="ltr">SAEED_MHQ</span></div></li>
-      <li><a class="contact-row" href="https://www.linkedin.com/in/saeed-mohagheghi"><span data-i18n="linkedinLabel">لینکدین</span><span class="ltr">saeed-mohagheghi</span></a></li>
-    </ul>
-    <h2 data-i18n="locationHeading">موقعیت</h2>
-    <p data-i18n="locationText">دانشگاه شاهد، دانشکده فنی، طبقه سوم</p>
+        <a class="contact-card email-card" href="mailto:s.mohagheghi@shahed.ac.ir">
+          <span class="contact-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 20h16M6 20V7l6-3 6 3v13M9 10h.01M15 10h.01M9 14h.01M15 14h.01M10 20v-3h4v3"/>
+            </svg>
+          </span>
+          <span class="contact-card-content"><span class="contact-card-title" data-i18n="academicEmailLabel">ایمیل دانشگاهی</span><span class="contact-card-detail ltr" data-email-user="s.mohagheghi" data-email-domain="shahed.ac" data-email-tld=".ir">برای مشاهده ایمیل، JavaScript را فعال کنید</span></span>
+          <svg class="card-arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="contact-section" aria-labelledby="social-heading">
+      <h2 id="social-heading">
+        <svg class="section-heading-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="18" cy="5" r="3"/>
+          <circle cx="6" cy="12" r="3"/>
+          <circle cx="18" cy="19" r="3"/>
+          <path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/>
+        </svg>
+        <span data-i18n="socialTitle">شبکه‌های اجتماعی</span>
+      </h2>
+
+      <div class="social-card">
+        <div class="social-account">
+          <span class="social-account-label" data-i18n="socialIdLabel">شناسه کاربری</span>
+          <strong class="social-handle ltr">SAEED_MHQ</strong>
+        </div>
+
+        <div class="social-platforms" aria-label="Social platforms">
+          <a class="social-icon-link social-rubika" href="https://rubika.ir/SAEED_MHQ"
+             target="_blank" rel="noopener noreferrer"
+             aria-label="Rubika: SAEED_MHQ" title="Rubika">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/f/fc/Rubika_Icon.png"
+                 alt="Rubika" loading="lazy" width="24">
+          </a>
+
+          <a class="social-icon-link social-telegram" href="https://t.me/SAEED_MHQ"
+             target="_blank" rel="noopener noreferrer"
+             aria-label="Telegram: SAEED_MHQ" title="Telegram">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m21.5 3.5-3.2 16c-.2 1.1-.8 1.4-1.7.9l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.8 8.8-8c.4-.4-.1-.6-.6-.2L6.3 13.5l-4.6-1.4c-1-.3-1-1 .2-1.5L20 3.1c.9-.3 1.7.2 1.5.4Z"/>
+            </svg>
+          </a>
+
+          <a class="social-icon-link social-bale" href="https://ble.ir/SAEED_MHQ"
+             target="_blank" rel="noopener noreferrer"
+             aria-label="Bale: SAEED_MHQ" title="Bale">
+            <img src="https://vebeet.com/wp-content/uploads/2023/10/bale-color-min.jpg"
+                 alt="Bale" loading="lazy" width="24">
+          </a>
+        </div>
+      </div>
+
+      <a class="contact-card linkedin-card" href="https://www.linkedin.com/in/saeed--mohagheghi"
+         target="_blank" rel="noopener noreferrer">
+        <span class="linkedin-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+        </span>
+        <span class="contact-card-content"><span class="contact-card-title" data-i18n="linkedinLabel">لینکدین</span><span class="contact-card-detail ltr">linkedin.com/in/saeed--mohagheghi</span></span>
+        <svg class="card-arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6"/>
+        </svg>
+      </a>
+    </section>
+
+    <section class="contact-section location-section" aria-labelledby="location-heading">
+      <h2 id="location-heading">
+        <svg class="section-heading-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/>
+          <circle cx="12" cy="10" r="2.5"/>
+        </svg>
+        <span data-i18n="locationHeading">موقعیت</span>
+      </h2>
+      <p data-i18n="locationText">دانشگاه شاهد، دانشکده فنی، طبقه سوم</p>
+    </section>
   </main>
 
   <footer>

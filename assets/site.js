@@ -4,20 +4,32 @@ const I18N = {
     homeTitle: 'سعید محققی',
     aboutDocTitle: 'درباره من — سعید محققی',
     contactDocTitle: 'ارتباط با من — سعید محققی',
-    name: 'سعید محققی',
-    tagline: '[شعار کوتاه — تکمیل شود]',
+    brandName: 'دانش‌جوی',
+    name: '🖊 سعید محققی',
+    tagline: '● متخصص هوش مصنوعی و یادگیری ماشین | دکتری مهندسی پزشکی (بیوالکتریک) | عضو هیئت علمی دانشگاه شاهد تهران',
+    heroLead: '● بستری برای آموزش، پژوهش و به‌اشتراک‌گذاری دانش در تقاطع مهندسی، علوم کامپیوتر و هوش مصنوعی.',
+    exploreProfile: 'آشنایی با من', viewCourses: 'مشاهده دوره‌ها',
+    metaProgramming: 'برنامه‌نویسی و توسعه نرم‌افزار',
+    metaAI: 'هوش مصنوعی و یادگیری ماشین',
+    metaBio: 'مهندسی پزشکی',
+    focusKicker: 'AREAS OF FOCUS', focusTitle: 'جایی که تخصص‌ها به هم می‌رسند', focusIntro: 'ترکیب نگاه پژوهشی، دانش مهندسی و توسعه نرم‌افزار برای ساخت راهکارهای هوشمند و کاربردی.',
+    focusAI: 'هوش مصنوعی و یادگیری عمیق', focusAIDesc: 'طراحی و توسعه مدل‌های یادگیری ماشین، شبکه‌های عصبی و راهکارهای داده‌محور.',
+    focusVision: 'بینایی ماشین و تصویربرداری پزشکی', focusVisionDesc: 'پردازش تصویر، تحلیل داده‌های چندوجهی و توسعه ابزارهای هوشمند برای کاربردهای پزشکی.',
+    focusLLM: 'مدل‌های زبانی و RAG', focusLLMDesc: 'ساخت سامانه‌های مبتنی بر LLM، بازیابی دانش و تجربه‌های هوشمند چندزبانه.',
+    focusBuild: 'مهندسی نرم‌افزار و توسعه AI', focusBuildDesc: 'تبدیل مدل‌ها و ایده‌ها به سرویس‌ها و محصولات نرم‌افزاری قابل استفاده و توسعه‌پذیر.',
+    statement: 'برای من، هوش مصنوعی زمانی ارزشمند است که از یک نتیجه آزمایشگاهی فراتر برود و به درک بهتر، تصمیم دقیق‌تر یا ابزار مفیدتری در دنیای واقعی تبدیل شود.', statementLabel: 'RESEARCH · ENGINEERING · IMPACT', discoverKicker: 'EXPLORE', discoverTitle: 'بیشتر کاوش کنید',
     coursesTitle: 'دوره‌های آموزشی',
-    coursesDesc: 'فهرست دوره‌ها به تفکیک مرکز ارائه‌دهنده.',
+    coursesDesc: 'یادگیری برنامه‌نویسی، یادگیری ماشین و هوش مصنوعی با محتوای آموزشی.',
     aboutTitle: 'درباره من',
-    aboutDesc: 'سابقه، تحصیلات و حوزه‌های کاری.',
+    aboutDesc: 'مسیر علمی و حرفه‌ای، تجربه‌ها و علایق پژوهشی.',
     contactTitle: 'ارتباط با من',
-    contactDesc: 'ایمیل و راه‌های ارتباطی.',
+    contactDesc: 'برای همکاری‌های پژوهشی، آموزشی و فنی در ارتباط باشیم.',
     backHome: 'بازگشت به خانه',
     footer: '© ۱۴۰۵ سعید محققی',
     themeLabel: 'تغییر پوسته',
     langLabel: 'تغییر زبان',
     profileHeading: 'معرفی',
-    profileSummary: 'متخصص ارشد هوش مصنوعی و یادگیری ماشین با بیش از ۱۰ سال تجربه، متمرکز بر بینایی ماشین و یادگیری عمیق برای تصویربرداری پزشکی و تحلیل داده‌های چندوجهی. توسعه سامانه‌های یادگیری ماشین از خط لوله داده و آموزش و ارزیابی تا استقرار، و همکاری در پژوهش و توسعه با مهندسان سخت‌افزار و تیم‌های بالینی.',
+    profileSummary: 'پژوهشگر و متخصص هوش مصنوعی و یادگیری ماشین با پیشینه دکتری مهندسی پزشکی (بیوالکتریک) و تجربه حرفه‌ای در توسعه نرم‌افزار و سامانه‌های هوشمند. تمرکز کاری من از بینایی ماشین، تصویربرداری پزشکی و ناوبری جراحی تا یادگیری عمیق، مدل‌های زبانی بزرگ و سامانه‌های مبتنی بر RAG را در بر می‌گیرد. علاقه‌مندم پژوهش را به راهکارهای مهندسی قابل اتکا و کاربردی پیوند بدهم؛ از طراحی خط لوله داده و آموزش مدل تا ارزیابی و پیاده‌سازی.',
     educationHeading: 'تحصیلات',
     educationBsc: 'کارشناسی مهندسی پزشکی (بیوالکتریک)، دانشگاه اصفهان، ۲۰۰۴–۲۰۰۹',
     educationMsc: 'کارشناسی ارشد مهندسی پزشکی (بیوالکتریک)، دانشگاه علوم پزشکی تهران، ۲۰۱۰–۲۰۱۲',
@@ -36,11 +48,12 @@ const I18N = {
     publicationsHeading: 'پیوندها',
     githubLabel: 'GitHub',
     scholarLabel: 'Google Scholar',
-    contactIntro: 'برای هماهنگی دوره‌ها یا پرسش‌ها، از یکی از ایمیل‌های زیر استفاده کنید.',
+    contactIntro: 'برای ارتباط، از ایمیل‌ها یا شبکه‌های اجتماعی زیر استفاده کنید.',
+    emailHeading: 'ایمیل',
+    generalEmailLabel: 'ایمیل عمومی',
+    academicEmailLabel: 'ایمیل دانشگاهی',
     socialTitle: 'شبکه‌های اجتماعی',
-    rubikaLabel: 'روبیکا',
-    baleLabel: 'بله',
-    telegramLabel: 'تلگرام',
+    socialIdLabel: 'شناسه کاربری',
     linkedinLabel: 'لینکدین',
     locationHeading: 'موقعیت',
     locationText: 'دانشگاه شاهد، دانشکده فنی، طبقه سوم',
@@ -55,20 +68,32 @@ const I18N = {
     homeTitle: 'Saeed Mohagheghi',
     aboutDocTitle: 'About Me — Saeed Mohagheghi',
     contactDocTitle: 'Contact Me — Saeed Mohagheghi',
-    name: 'Saeed Mohagheghi',
-    tagline: '[Short tagline — TBD]',
+    brandName: 'DaneshJoy',
+    name: '🖊 Saeed Mohagheghi',
+    tagline: '● AI & Machine Learning Specialist | Ph.D. in Biomedical Engineering (Bioelectric) | Faculty Member at Shahed University, Tehran',
+    heroLead: '● A platform for education, research, and knowledge sharing at the intersection of engineering, computer science, and artificial intelligence.',
+    exploreProfile: 'Explore my profile', viewCourses: 'Explore courses',
+    metaProgramming: 'Programming & Software Development',
+    metaAI: 'Artificial Intelligence & Machine Learning',
+    metaBio: 'Biomedical Engineering',
+    focusKicker: 'AREAS OF FOCUS', focusTitle: 'Where disciplines come together', focusIntro: 'Combining research thinking, engineering knowledge and software development to build intelligent, practical solutions.',
+    focusAI: 'AI & Deep Learning', focusAIDesc: 'Designing and developing machine learning models, neural networks and data-driven solutions.',
+    focusVision: 'Computer Vision & Medical Imaging', focusVisionDesc: 'Image processing, multimodal data analysis and intelligent tools for medical applications.',
+    focusLLM: 'Language Models & RAG', focusLLMDesc: 'Building LLM-powered systems, knowledge retrieval pipelines and multilingual AI experiences.',
+    focusBuild: 'Software Engineering & AI Development', focusBuildDesc: 'Turning models and ideas into usable, maintainable software services and products.',
+    statement: 'To me, AI becomes meaningful when it moves beyond a laboratory result and enables better understanding, more informed decisions or genuinely useful tools in the real world.', statementLabel: 'RESEARCH · ENGINEERING · IMPACT', discoverKicker: 'EXPLORE', discoverTitle: 'Explore further',
     coursesTitle: 'Courses',
-    coursesDesc: 'All courses, grouped by the center that offers them.',
+    coursesDesc: 'Learn programming, machine learning and AI through structured educational content.',
     aboutTitle: 'About Me',
-    aboutDesc: 'Background, education and areas of work.',
+    aboutDesc: 'Academic and professional journey, experience and research interests.',
     contactTitle: 'Contact Me',
-    contactDesc: 'Email and ways to reach me.',
+    contactDesc: 'Get in touch about research, teaching and engineering collaborations.',
     backHome: 'Back to home',
     footer: '© 2026 Saeed Mohagheghi',
     themeLabel: 'Toggle theme',
     langLabel: 'Switch language',
     profileHeading: 'Profile',
-    profileSummary: 'Senior AI/ML engineer with 10+ years of experience focused on computer vision and deep learning for medical imaging and multimodal data analysis. Builds end-to-end ML systems—from data pipelines, training and validation to deployment—and collaborates on R&D with hardware engineers and clinical teams.',
+    profileSummary: 'An AI and machine learning specialist with a Ph.D. background in Biomedical Engineering (Bioelectric) and professional experience in software and intelligent-system development. My work spans computer vision, medical imaging and surgical navigation, as well as deep learning, large language models and RAG-based systems. I am interested in connecting research with reliable engineering solutions—from data pipelines and model development to evaluation and implementation.',
     educationHeading: 'Education',
     educationBsc: 'BSc Biomedical Engineering (Bioelectric), Isfahan University, 2004–2009',
     educationMsc: 'MSc Biomedical Engineering (Bioelectric), Tehran University of Medical Sciences, 2010–2012',
@@ -87,11 +112,12 @@ const I18N = {
     publicationsHeading: 'Links',
     githubLabel: 'GitHub',
     scholarLabel: 'Google Scholar',
-    contactIntro: 'For course arrangements or questions, use one of the emails below.',
-    socialTitle: 'Social links',
-    rubikaLabel: 'Rubika',
-    baleLabel: 'Bale',
-    telegramLabel: 'Telegram',
+    contactIntro: 'You can reach me through the email addresses or social networks below.',
+    emailHeading: 'Email',
+    generalEmailLabel: 'General Email',
+    academicEmailLabel: 'University Email',
+    socialTitle: 'Social Media',
+    socialIdLabel: 'Username',
     linkedinLabel: 'LinkedIn',
     locationHeading: 'Location',
     locationText: 'Shahed University, Faculty of Engineering, third floor',
@@ -155,6 +181,23 @@ function applyLang(lang) {
   history.replaceState(null, '', url);
 }
 
+
+function initObfuscatedEmails() {
+  document.querySelectorAll('[data-email-user][data-email-domain]').forEach((el) => {
+    const user = el.dataset.emailUser;
+    const domain = el.dataset.emailDomain;
+    const tld = el.dataset.emailTld || '';
+    const address = `${user}@${domain}${tld}`;
+    el.textContent = address;
+
+    const card = el.closest('a');
+    if (card) {
+      card.href = `mailto:${address}`;
+      card.setAttribute('aria-label', address);
+    }
+  });
+}
+
 function toggleTheme() {
   const isDark = root.dataset.theme
     ? root.dataset.theme === 'dark'
@@ -168,6 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const savedTheme = store.get('theme');
   if (savedTheme === 'light' || savedTheme === 'dark') root.dataset.theme = savedTheme;
   applyLang(currentLang());
+  initObfuscatedEmails();
 
   document.querySelector('.theme-toggle')?.addEventListener('click', toggleTheme);
   document.querySelector('.lang-toggle')?.addEventListener('click', () => {

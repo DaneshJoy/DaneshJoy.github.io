@@ -30,3 +30,11 @@ python3 website/orchestrator/check-links.py --root dist
 `dist/` همان ساختار GitHub Pages است: سایت در `/`، Portal در `/courses/`، هر دوره در `/courses/<id>/`. انتشار از `.github/workflows/pages.yml` و فقط از همین مخزن (`DaneshJoy.github.io`) انجام می‌شود.
 
 جزئیات: [`orchestrator/README.md`](orchestrator/README.md) و [`docs/platform/`](docs/platform/).
+
+## ویرایش
+
+- \- **متن‌هایی که دارای ویژگی** `data-i18n` **هستند** (مانند شعار سایت، عنوان‌ها، منوهای ناوبری و توضیحات): باید فایل `website/assets/site.js` را ویرایش کنید (بخش‌های `fa` و `en`)، نه اینکه فقط متن HTML را تغییر دهید. متن موجود در HTML صرفاً به‌عنوان متن جایگزین اولیه، پیش از اجرای JavaScript نمایش داده می‌شود.
+
+  \- **ساختار، تگ‌های HTML و کلاس‌های CSS:** مستقیماً فایل HTML را ویرایش کنید. برای مشاهده تغییرات، فقط کافی است صفحه را Refresh کنید و نیازی به راه‌اندازی مجدد (Restart) نیست.
+
+  \- **اگر می‌خواهید متن HTML برای یک عنصر مرجع اصلی و نهایی باشد:** ویژگی `data-i18n` آن عنصر را حذف کنید تا متن تعریف‌شده در HTML نمایش داده شود و JavaScript آن را بازنویسی نکند.
