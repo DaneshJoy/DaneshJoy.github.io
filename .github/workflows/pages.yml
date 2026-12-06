@@ -93,16 +93,15 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
-          cache-dependency-path: |
-            site/ai-bme-intro/package-lock.json
-            site/python-for-datascience/package-lock.json
-            site/spr/package-lock.json
+          cache-dependency-path: site/*/package-lock.json
 
       - name: Build VitePress courses
         run: |
-          for id in ai-bme-intro python-for-datascience spr; do
+          for dir in site/*/; do
+            [ -f "$dir/package.json" ] || continue
+            id=$(basename "$dir")
             echo "::group::build $id"
-            (cd "site/$id" && npm ci && npm run build)
+            (cd "$dir" && npm ci && npm run build)
             echo "::endgroup::"
           done
 
