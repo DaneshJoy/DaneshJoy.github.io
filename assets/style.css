@@ -68,8 +68,8 @@ a:hover {
     background:color-mix(in srgb,var(--bg) 88%,transparent);
     backdrop-filter:blur(16px)
 }
-.site-bar-inner {
-    padding-inline-end:112px;
+.shell.site-bar-inner {
+    padding-inline-end:128px;
     min-height:78px;
     display:flex;
     align-items:center;
@@ -700,8 +700,9 @@ footer {
     }
 }
 @media(max-width:650px) {
-    .site-bar-inner {
-        padding-inline-end:92px
+    .shell.site-bar-inner {
+        padding-inline-end:100px;
+        gap:12px
     }
     .shell {
         padding-inline:19px
@@ -710,10 +711,10 @@ footer {
         min-height:68px
     }
     .brand img {
-        height:34px
+        height:30px
     }
     .main-nav {
-        gap:12px
+        gap:8px
     }
     .main-nav a {
         font-size:.72rem
