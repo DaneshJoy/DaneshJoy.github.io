@@ -20,3 +20,4 @@
 - اسکریپت‌های ساخت و مونتاژ در `orchestrator/` هستند.
 - Workflow در `.github/workflows/pages.yml` است و مخازن Source را با Ref مشخص (پیش‌فرض `main`) Checkout می‌کند.
 - `courses/data/registry.json` در زمان Build ساخته می‌شود و Commit نمی‌شود.
+- بستهٔ استقرار cPanel با `orchestrator/package-cpanel.py` ساخته می‌شود؛ راهنما: [`../deploy/cpanel.md`](../deploy/cpanel.md).

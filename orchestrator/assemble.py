@@ -26,6 +26,7 @@ WEBSITE_FILES = (
     "about.html",
     "contact.html",
     "projects.html",
+    "404.html",
     "projects",
     "assets",
     # Legacy project-page paths retired when Pages moves to this repo.

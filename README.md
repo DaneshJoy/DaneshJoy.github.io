@@ -29,6 +29,16 @@ python3 website/orchestrator/check-links.py --root dist
 
 `dist/` همان ساختار GitHub Pages است: سایت در `/`، Portal در `/courses/`، هر دوره در `/courses/<id>/`. انتشار از `.github/workflows/pages.yml` و فقط از همین مخزن (`DaneshJoy.github.io`) انجام می‌شود.
 
+## استقرار روی cPanel
+
+از ریشهٔ Workspace:
+
+```bash
+python3 website/orchestrator/package-cpanel.py --root .
+```
+
+خروجی در `dist-cpanel/`: فایل `daneshjoy-cpanel.zip` (کل سایت در ریشهٔ ZIP، همراه `.htaccess` مخصوص cPanel و بدون `CNAME`) و `manifest.txt`. راهنمای آپلود، HTTPS، بررسی و عیب‌یابی: [`docs/deploy/cpanel.md`](docs/deploy/cpanel.md).
+
 جزئیات: [`orchestrator/README.md`](orchestrator/README.md) و [`docs/platform/`](docs/platform/).
 
 ## ویرایش

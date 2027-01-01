@@ -1,0 +1,66 @@
+# DaneshJoy — cPanel (Apache/LiteSpeed shared hosting) profile.
+# Copied into the release ZIP only; it is never part of the GitHub Pages output.
+# Upload the ZIP contents into the domain's Document Root (public_html or an
+# add-on/subdomain root); see website/docs/deploy/cpanel.md.
+
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+ErrorDocument 404 /404.html
+
+# No directory listings; deny dotfiles (.htaccess, .DS_Store). Files inside
+# .well-known/ keep normal names, so AutoSSL HTTP validation stays reachable.
+Options -Indexes
+<IfModule mod_authz_core.c>
+  <FilesMatch "^\.">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType image/svg+xml .svg .svgz
+  AddType font/woff2 .woff2
+  AddType font/woff .woff
+  AddType font/ttf .ttf
+  AddType text/javascript .mjs
+  AddType application/json .json
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+  AddOutputFilterByType DEFLATE text/javascript application/javascript application/json
+  AddOutputFilterByType DEFLATE image/svg+xml application/xml
+</IfModule>
+
+# HTML revalidates on every visit; CSS/JS cached 7 days (VitePress assets are
+# content-hashed and the landing CSS/JS are query-bumped on release); images
+# and fonts 30 days.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/json "access plus 0 seconds"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType text/javascript "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/x-icon "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 30 days"
+  ExpiresByType font/woff "access plus 30 days"
+  ExpiresByType font/ttf "access plus 30 days"
+</IfModule>
+
+# HTTPS redirect: uncomment only after AutoSSL has issued a certificate for
+# the domain, or use "Force HTTPS Redirect" in cPanel instead.
+#<IfModule mod_rewrite.c>
+#  RewriteEngine On
+#  RewriteCond %{HTTPS} !=on
+#  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+#</IfModule>
