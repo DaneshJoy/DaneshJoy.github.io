@@ -103,6 +103,9 @@ a:hover {
 .main-nav a:hover,.footer-nav a:hover {
     color:var(--accent)
 }
+.main-nav a[aria-current="page"] {
+    color:var(--accent)
+}
 .floating-controls {
     position:fixed;
     z-index:20;
@@ -522,7 +525,7 @@ a:hover {
 }
 .cards {
     display:grid;
-    grid-template-columns:repeat(3,1fr);
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
     gap:17px
 }
 .card {
@@ -1074,5 +1077,212 @@ footer {
 @media (max-width: 650px) {
     .contact-card-detail {
         font-size: .75rem;
+    }
+}
+
+
+/* Projects pages */
+.projects-page {
+    max-width: 960px;
+}
+
+.projects-intro {
+    margin: -12px 0 28px;
+    color: var(--muted);
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.project-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+    color: var(--text);
+}
+
+.project-card-icon,
+.project-hero-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    flex: none;
+    border-radius: 13px;
+    background: var(--surface2);
+    color: var(--accent);
+}
+
+.project-card-icon svg,
+.project-hero-icon svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.project-card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+}
+
+.project-card-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    unicode-bidi: isolate;
+}
+
+.project-card-desc {
+    color: var(--muted);
+    font-size: .88rem;
+    line-height: 1.9;
+}
+
+.project-card-body .tags {
+    margin-top: 4px;
+}
+
+.project-card-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent);
+    font-size: .85rem;
+    font-weight: 700;
+}
+
+.project-page {
+    max-width: 960px;
+}
+
+.project-hero {
+    margin-bottom: 24px;
+}
+
+.project-hero-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.project-hero-head h1 {
+    margin: 0;
+    font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+    line-height: 1.4;
+    unicode-bidi: isolate;
+}
+
+.project-lead {
+    max-width: 820px;
+    margin: 0 0 10px;
+    color: var(--text);
+    font-size: 1.02rem;
+    line-height: 2;
+}
+
+.project-meta-line {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: .82rem;
+}
+
+.project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.project-hero .tags {
+    margin-top: 0;
+}
+
+.shot-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.shot-grid > figure:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+.shot-grid figure {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--bg);
+}
+
+.shot-grid img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 9px;
+}
+
+.shot-grid figcaption {
+    color: var(--muted);
+    font-size: .78rem;
+    text-align: center;
+}
+
+.project-link-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin: 0!important;
+    padding: 0!important;
+    list-style: none;
+}
+
+.project-link-list li {
+    padding: 0;
+}
+
+@media (max-width: 650px) {
+    .project-grid,
+    .shot-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .shot-grid > figure:last-child:nth-child(odd) {
+        grid-column: auto;
+    }
+
+    .project-card {
+        padding: 18px;
+    }
+
+    .project-actions .button {
+        flex: 1 1 100%;
     }
 }

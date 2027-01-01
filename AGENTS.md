@@ -24,9 +24,9 @@ Base Path: `/` — Remote GitHub باید `daneshjoy.github.io` باشد، نه 
 
 ## Prototype فعلی (بدون VitePress)
 
-فایل‌ها: `index.html`، `about.html`، `contact.html`، `assets/style.css`، `assets/site.js`، `assets/fonts/` (Vazirmatn + OFL)، `assets/images/` (لوگوی DaneshJoy).
+فایل‌ها: `index.html`، `about.html`، `contact.html`، `projects.html`، `projects/` (صفحهٔ اختصاصی هر پروژه)، `assets/style.css`، `assets/site.js`، `assets/fonts/` (Vazirmatn + OFL)، `assets/images/` (لوگوی DaneshJoy و اسکرین‌شات پروژه‌ها در `assets/images/projects/<slug>/`).
 
-- مسیرها: `/` ، `/about.html` ، `/contact.html`؛ کارت «دوره‌های آموزشی» به `/courses/` می‌رود.
+- مسیرها: `/` ، `/about.html` ، `/projects.html` ، `/projects/<slug>.html` ، `/contact.html`؛ کارت «دوره‌های آموزشی» به `/courses/` می‌رود و پروژه‌های فعلی `persian-calendar` و `markdown-studio` هستند.
 - لوگو: `assets/images/daneshjoy_logo.png` و `daneshjoy_logo_text.png` اصل فایل‌های کاربر هستند (دست نزن). نسخه‌های وب: `logo-text.png` (۶۰۰px) در Header و `favicon.png` (۶۴px، نشان روی کاشی سفید) به‌عنوان Favicon. Header برنددار (`.site-bar`) در هر سه صفحه؛ لینک برند به `/`.
 - تم و زبان در `localStorage` ذخیره می‌شوند؛ `data-theme` و `lang`/`dir` پیش از رندر در Script داخل `<head>` ست می‌شوند تا Flash نباشد.
 - ترجمه‌ها در `site.js` (کلید `data-i18n`)؛ متن‌های About/Contact هنوز placeholderاند.

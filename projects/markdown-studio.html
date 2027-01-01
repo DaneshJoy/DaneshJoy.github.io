@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Markdown Studio — ویرایشگر Markdown</title>
+  <link rel="icon" type="image/png" href="../assets/images/favicon.png">
+  <meta name="description" content="Markdown Studio؛ ویرایشگر Markdown آفلاین با پشتیبانی درجه‌یک فارسی و RTL/LTR.">
+  <script>try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;var q=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang");if(q==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr"}}catch(e){}</script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/site.js"></script>
+</head>
+<body data-meta="msMeta" data-title="msDocTitle">
+  <header class="site-bar">
+    <div class="shell site-bar-inner">
+      <a class="brand" href="/" aria-label="خانه" data-i18n-aria="home">
+        <img src="../assets/images/logo-text.png" alt="DaneshJoy" width="600" height="180">
+      </a>
+      <nav class="main-nav">
+        <a href="/courses/" data-i18n="coursesTitle">دوره‌های آموزشی</a>
+        <a href="/projects.html" aria-current="page" data-i18n="projectsTitle">پروژه‌ها</a>
+        <a href="/about.html" data-i18n="aboutTitle">درباره من</a>
+        <a href="/contact.html" data-i18n="contactTitle">ارتباط</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="floating-controls">
+    <button class="theme-toggle" type="button" aria-label="تغییر پوسته" data-i18n-aria="themeLabel">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <button class="lang-toggle" type="button" aria-label="تغییر زبان" data-i18n-aria="langLabel">EN</button>
+  </div>
+
+  <main class="shell page project-page">
+    <a class="back-link" href="/projects.html" data-i18n="backProjects">بازگشت به پروژه‌ها</a>
+
+    <header class="project-hero">
+      <div class="project-hero-head">
+        <span class="project-hero-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 6h16v12H4z"/>
+            <path d="M7 15V9l2.5 3L12 9v6M15 9v6M15 15l2-2.5M15 15l-2-2.5"/>
+          </svg>
+        </span>
+        <h1 data-i18n="msTitle">Markdown Studio</h1>
+      </div>
+      <p class="project-lead" data-i18n="msLead">ویرایشگر Markdown سبک و آفلاین برای دسکتاپ ویندوز و لینوکس، با پشتیبانی درجه‌یک از فارسی، انگلیسی و متن ترکیبی راست‌به‌چپ و چپ‌به‌راست.</p>
+      <p class="project-meta-line" data-i18n="msLicense">مجوز GPL-3.0-only · Windows 10/11 و Linux</p>
+      <div class="project-actions">
+        <a class="button button-primary" href="https://github.com/DaneshJoy/markdown-studio" target="_blank" rel="noopener noreferrer"><span data-i18n="msRepoLink">مخزن GitHub</span><span aria-hidden="true">↗</span></a>
+        <a class="button button-ghost" href="https://github.com/DaneshJoy/markdown-studio/blob/main/USER_GUIDE.md" target="_blank" rel="noopener noreferrer"><span data-i18n="msGuideLink">راهنمای کاربر</span><span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="tags"><span>Tauri 2</span><span>React 19</span><span>TypeScript</span><span>Vite</span><span>Tailwind CSS v4</span><span>Raasta</span></div>
+    </header>
+
+    <section aria-labelledby="ms-about">
+      <h2 id="ms-about" data-i18n="msAboutHeading">درباره پروژه</h2>
+      <p data-i18n="msAboutP1">Markdown Studio با Tauri 2 (Rust) و React 19، TypeScript، Vite، Tailwind CSS v4 و Zustand ساخته شده و برای ویرایش، رندر و هایلایت Markdown از Raasta 1.0.0 استفاده می‌کند؛ KaTeX و Mermaid نیز از همین مسیر پشتیبانی می‌شوند. این یک ویرایشگر شخصی و متمرکز است: بدون حساب کاربری، ابر، همکاری، افزونه یا هوش مصنوعی داخلی.</p>
+    </section>
+
+    <section aria-labelledby="ms-features">
+      <h2 id="ms-features" data-i18n="msFeaturesHeading">ویژگی‌ها</h2>
+      <ul>
+        <li data-i18n="msFeature1">سه حالت ویرایش: Visual (شبیه Typora)، Source با CodeMirror 6 و Split با پیش‌نمایش زنده و همگام‌سازی اسکرول؛ جابه‌جایی حالت محتوا را از دست نمی‌دهد.</li>
+        <li data-i18n="msFeature2">RTL/LTR درجه‌یک: جهت خودکار هر بلوک برای متن فارسی، انگلیسی و ترکیبی؛ فونت‌های قابل تنظیم فارسی، انگلیسی و کد با Vazirmatn، Inter و JetBrains Mono به‌صورت آفلاین.</li>
+        <li data-i18n="msFeature3">تم‌ها: پنج تم داخلی (GitHub Light، GitHub Dark، Night، Newsprint و Academic) و تم‌های CSS سفارشی به سبک Typora با پاک‌سازی قواعد ناامن.</li>
+        <li data-i18n="msFeature4">مدیریت اسناد: چند برگه، بازکردن اخیر، بازگردانی نشست، کشیدن و رها کردن، تشخیص تغییر فایل روی دیسک و پرسش پیش از بازنویسی.</li>
+        <li data-i18n="msFeature5">ذخیرهٔ خودکار و بازیابی پس از کرش: نسخه‌های موقت اسناد تغییر‌یافته و پنجرهٔ بازیابی پس از اجرای ناموفق.</li>
+        <li data-i18n="msFeature6">Markdown پیشرفته: GFM، بلوک‌های کد با هایلایت، ریاضی KaTeX، نمودار Mermaid، پانویس، فهرست مطالب و HTML خام پس از پاک‌سازی.</li>
+        <li data-i18n="msFeature7">رابط کاربری: منوی فشرده، نوار ابزار، پنل Outline و جست‌وجو، پالت فرمان با ۴۶ فرمان و میان‌برهای صفحه‌کلید.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="ms-shots">
+      <h2 id="ms-shots" data-i18n="msScreenshotsHeading">تصاویر</h2>
+      <div class="shot-grid">
+        <figure class="shot-wide">
+          <img src="../assets/images/projects/markdown-studio/visual-github-light.png" width="1280" height="860" loading="lazy" alt="حالت Visual — تم GitHub Light">
+          <figcaption data-i18n="msShotVisual">حالت Visual — تم GitHub Light</figcaption>
+        </figure>
+        <figure class="shot-wide">
+          <img src="../assets/images/projects/markdown-studio/visual-mixed-rtl-ltr.png" width="1280" height="860" loading="lazy" alt="متن ترکیبی فارسی/انگلیسی (RTL/LTR)">
+          <figcaption data-i18n="msShotMixed">متن ترکیبی فارسی/انگلیسی (RTL/LTR)</figcaption>
+        </figure>
+        <figure class="shot-wide">
+          <img src="../assets/images/projects/markdown-studio/split-github-light.png" width="1280" height="860" loading="lazy" alt="حالت Split — سورس و پیش‌نمایش زنده">
+          <figcaption data-i18n="msShotSplit">حالت Split — سورس و پیش‌نمایش زنده</figcaption>
+        </figure>
+        <figure class="shot-wide">
+          <img src="../assets/images/projects/markdown-studio/visual-table-code-math.png" width="1280" height="860" loading="lazy" alt="جدول، بلوک کد و فرمول ریاضی">
+          <figcaption data-i18n="msShotMath">جدول، بلوک کد و فرمول ریاضی</figcaption>
+        </figure>
+        <figure class="shot-wide">
+          <img src="../assets/images/projects/markdown-studio/visual-github-dark.png" width="1280" height="860" loading="lazy" alt="حالت Visual — تم GitHub Dark">
+          <figcaption data-i18n="msShotDark">حالت Visual — تم GitHub Dark</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="ms-links">
+      <h2 id="ms-links" data-i18n="msLinksHeading">پیوندها</h2>
+      <ul class="project-link-list">
+        <li><a href="https://github.com/DaneshJoy/markdown-studio" target="_blank" rel="noopener noreferrer" data-i18n="msRepoLink">مخزن GitHub</a></li>
+        <li><a href="https://github.com/DaneshJoy/markdown-studio/blob/main/USER_GUIDE.md" target="_blank" rel="noopener noreferrer" data-i18n="msGuideLink">راهنمای کاربر</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <span data-i18n="footer">© ۱۴۰۵ سعید محققی</span>
+      <nav class="footer-nav" aria-label="ناوبری" data-i18n-aria="navLabel">
+        <a href="/courses/" data-i18n="coursesTitle">دوره‌های آموزشی</a>
+        <a href="/projects.html" data-i18n="projectsTitle">پروژه‌ها</a>
+        <a href="/about.html" data-i18n="aboutTitle">درباره من</a>
+        <a href="/contact.html" data-i18n="contactTitle">ارتباط با من</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
